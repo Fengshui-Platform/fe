@@ -1,6 +1,7 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import { useAuthStore } from '@/stores/auth'
 import { useTracker } from '@/composables/useTracker'
+import { IS_SYSTEM_SUSPENDED } from '@/config/maintenance'
 import UserLayout from '@/components/layout/UserLayout.vue'
 import AuthLayout from '@/components/layout/AuthLayout.vue'
 import AdminLayout from '@/components/layout/AdminLayout.vue'
@@ -60,6 +61,13 @@ const router = createRouter({
 })
 
 router.beforeEach(async to => {
+  if (IS_SYSTEM_SUSPENDED) {
+    if (to.name !== 'Home') {
+      return { name: 'Home' }
+    }
+    return
+  }
+
   const auth = useAuthStore()
 
   // Skip fetchMe on guest-only pages to avoid unnecessary 401 → refresh cycle
@@ -79,6 +87,7 @@ router.beforeEach(async to => {
 })
 
 router.afterEach(to => {
+  if (IS_SYSTEM_SUSPENDED) return
   const { trackPage } = useTracker()
   const pageName = typeof to.name === 'string' ? to.name : to.path
   trackPage(pageName)

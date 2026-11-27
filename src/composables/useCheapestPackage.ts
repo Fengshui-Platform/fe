@@ -1,6 +1,7 @@
 import { ref, computed } from 'vue'
 import { creditService } from '@/services/credit.service'
 import { formatCurrency } from '@/utils/format'
+import { IS_SYSTEM_SUSPENDED } from '@/config/maintenance'
 import type { CreditPackage } from '@/types/subscription.types'
 
 // Module-level cache — chỉ fetch 1 lần dù nhiều component dùng
@@ -9,7 +10,7 @@ let fetched = false
 
 export function useCheapestPackage() {
   async function fetchIfNeeded() {
-    if (fetched) return
+    if (IS_SYSTEM_SUSPENDED || fetched) return
     fetched = true
     try {
       packages.value = await creditService.getPackages()

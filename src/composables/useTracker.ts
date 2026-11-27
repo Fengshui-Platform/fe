@@ -1,5 +1,6 @@
 import { onMounted, onUnmounted } from 'vue'
 import { useRouter } from 'vue-router'
+import { IS_SYSTEM_SUSPENDED } from '@/config/maintenance'
 
 const BASE_URL = import.meta.env.VITE_API_BASE_URL ?? '/api/v1'
 const TRACK_URL     = `${BASE_URL}/track`
@@ -51,6 +52,7 @@ export function useOnlineTracker() {
   }
 
   onMounted(() => {
+    if (IS_SYSTEM_SUSPENDED) return
     beat()
     timer = setInterval(beat, HEARTBEAT_INTERVAL)
   })
