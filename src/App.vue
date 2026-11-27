@@ -5,9 +5,9 @@ import { IS_SYSTEM_SUSPENDED } from '@/config/maintenance'
 </script>
 
 <template>
-  <div :inert="IS_SYSTEM_SUSPENDED || undefined">
+  <SystemSuspendedModal v-if="IS_SYSTEM_SUSPENDED" />
+  <template v-else>
     <RouterView />
     <AppToastContainer />
-  </div>
-  <SystemSuspendedModal v-if="IS_SYSTEM_SUSPENDED" />
+  </template>
 </template>
